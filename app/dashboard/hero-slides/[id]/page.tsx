@@ -1,0 +1,15 @@
+import { prisma } from "@/lib/prisma";
+import { notFound } from "next/navigation";
+import HeroSlideForm from "@/components/HeroSlideForm";
+
+export default async function EditHeroSlidePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const slide = await prisma.heroSlide.findUnique({ where: { id: Number(id) } });
+  if (!slide) notFound();
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-gray-800 mb-6">Edit Hero Slide</h1>
+      <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100"><HeroSlideForm slide={slide} /></div>
+    </div>
+  );
+}
